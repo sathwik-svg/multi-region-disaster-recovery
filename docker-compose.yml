@@ -1,5 +1,28 @@
 services:
+  dr-gateway:
+    image: haproxy:3.2-alpine
+    container_name: dr-gateway
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./gateway/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      - region-a-app
+      - region-b-app
+    networks:
+      - region-a-network
+      - region-b-network
 
+  dr-controller:
+    build:
+      context: ./dr-controller
+    container_name: dr-controller
+    depends_on:
+      - region-a-app
+      - region-b-app
+    networks:
+      - region-a-network
+      - region-b-network
   region-a-app:
     build:
       context: ./region-a/app
