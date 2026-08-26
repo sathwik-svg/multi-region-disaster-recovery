@@ -1,28 +1,5 @@
 services:
-  dr-gateway:
-    image: haproxy:3.2-alpine
-    container_name: dr-gateway
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./gateway/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
-    depends_on:
-      - region-a-app
-      - region-b-app
-    networks:
-      - region-a-network
-      - region-b-network
 
-  dr-controller:
-    build:
-      context: ./dr-controller
-    container_name: dr-controller
-    depends_on:
-      - region-a-app
-      - region-b-app
-    networks:
-      - region-a-network
-      - region-b-network
   region-a-app:
     build:
       context: ./region-a/app
@@ -73,6 +50,45 @@ services:
       - region_b_db_data:/var/lib/postgresql/data
       - ./region-b/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     networks:
+      - region-b-network
+
+  dr-gateway:
+    image: haproxy:3.2-alpine
+    container_name: dr-gateway
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./gateway/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      - region-a-app
+      - region-b-app
+    networks:
+      - region-a-network
+      - region-b-network
+
+  dr-controller:
+    build:
+      context: ./dr-controller
+    container_name: dr-controller
+    depends_on:
+      - region-a-app
+      - region-b-app
+    networks:
+      - region-a-network
+      - region-b-network
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: dr-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - region-a-app
+      - region-b-app
+    networks:
+      - region-a-network
       - region-b-network
 
 networks:

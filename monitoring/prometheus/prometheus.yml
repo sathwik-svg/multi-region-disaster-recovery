@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "region-a"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["region-a-app:5000"]
+
+  - job_name: "region-b"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["region-b-app:5000"]
