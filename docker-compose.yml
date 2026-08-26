@@ -1,0 +1,61 @@
+services:
+
+  region-a-app:
+    build:
+      context: ./region-a/app
+    container_name: region-a-app
+    environment:
+      REGION: region-a
+    ports:
+      - "8080:5000"
+    depends_on:
+      - region-a-db
+    networks:
+      - region-a-network
+
+  region-a-db:
+    image: postgres:17-alpine
+    container_name: region-a-db
+    environment:
+      POSTGRES_DB: disaster_recovery
+      POSTGRES_USER: druser
+      POSTGRES_PASSWORD: drpassword
+    volumes:
+      - region_a_db_data:/var/lib/postgresql/data
+      - ./region-a/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - region-a-network
+
+  region-b-app:
+    build:
+      context: ./region-b/app
+    container_name: region-b-app
+    environment:
+      REGION: region-b
+    ports:
+      - "8081:5000"
+    depends_on:
+      - region-b-db
+    networks:
+      - region-b-network
+
+  region-b-db:
+    image: postgres:17-alpine
+    container_name: region-b-db
+    environment:
+      POSTGRES_DB: disaster_recovery
+      POSTGRES_USER: druser
+      POSTGRES_PASSWORD: drpassword
+    volumes:
+      - region_b_db_data:/var/lib/postgresql/data
+      - ./region-b/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - region-b-network
+
+networks:
+  region-a-network:
+  region-b-network:
+
+volumes:
+  region_a_db_data:
+  region_b_db_data:
