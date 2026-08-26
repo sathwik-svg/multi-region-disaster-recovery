@@ -3,224 +3,355 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multi-Region Disaster Recovery</title>
+
+    <title>Multi-Region DR Control Center</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header class="header">
-    <div>
-        <h1>Multi-Region Disaster Recovery</h1>
-        <p>Cloud Resilience & Disaster Recovery Control Center</p>
+<header class="topbar">
+
+    <div class="brand">
+        <div class="brand-icon">DR</div>
+
+        <div>
+            <h1>Resilience Control Center</h1>
+            <span>Multi-Region Disaster Recovery Platform</span>
+        </div>
     </div>
 
-    <div class="system-status">
-        <span class="status-dot"></span>
-        <span id="systemStatus">SYSTEM OPERATIONAL</span>
+    <div class="header-status">
+        <span class="live-dot"></span>
+        LIVE TELEMETRY
+        <span id="lastCheck">--:--:--</span>
     </div>
+
 </header>
+
 
 <main class="container">
 
-    <section class="overview">
-        <div class="card">
-            <span>Active Region</span>
-            <strong id="activeRegion">REGION A</strong>
-            <small>Primary Traffic</small>
+    <section class="hero">
+
+        <div>
+            <p class="eyebrow">GLOBAL INFRASTRUCTURE</p>
+
+            <h2>Disaster Recovery Operations</h2>
+
+            <p class="muted">
+                Continuous regional health monitoring and automatic
+                traffic failover.
+            </p>
         </div>
 
-        <div class="card">
-            <span>RTO</span>
-            <strong id="rto">-- ms</strong>
-            <small>Recovery Time Objective</small>
+        <div class="system-pill">
+            <span class="status-dot"></span>
+            <span id="systemStatus">CHECKING</span>
         </div>
 
-        <div class="card">
-            <span>RPO</span>
-            <strong id="rpo">-- min</strong>
-            <small>Recovery Point Objective</small>
+    </section>
+
+
+    <section class="metrics-grid">
+
+        <div class="metric-card">
+            <span>ACTIVE REGION</span>
+            <strong id="activeRegion">CHECKING</strong>
+            <small>Primary traffic destination</small>
         </div>
 
-        <div class="card">
-            <span>Failovers</span>
+        <div class="metric-card">
+            <span>OBSERVED RTO</span>
+            <strong id="rto">--</strong>
+            <small>Measured failover recovery time</small>
+        </div>
+
+        <div class="metric-card">
+            <span>NETWORK LATENCY</span>
+            <strong id="networkLatency">--</strong>
+            <small>Current health probe latency</small>
+        </div>
+
+        <div class="metric-card">
+            <span>FAILOVER EVENTS</span>
             <strong id="failovers">0</strong>
-            <small>Total DR events</small>
-        </div>
-    </section>
-
-    <section class="regions">
-
-        <div class="region-card primary" id="regionA">
-            <div class="region-header">
-                <div>
-                    <span class="label">PRIMARY</span>
-                    <h2>Region A</h2>
-                </div>
-
-                <span class="badge healthy" id="regionAStatus">
-                    HEALTHY
-                </span>
-            </div>
-
-            <div class="region-info">
-                <div>
-                    <span>Application</span>
-                    <strong>Flask API</strong>
-                </div>
-
-                <div>
-                    <span>Database</span>
-                    <strong>PostgreSQL</strong>
-                </div>
-
-                <div>
-                    <span>Traffic</span>
-                    <strong id="trafficA">ACTIVE</strong>
-                </div>
-            </div>
-
-            <div class="health-bar">
-                <div id="healthA"></div>
-            </div>
-        </div>
-
-
-        <div class="region-card standby" id="regionB">
-            <div class="region-header">
-                <div>
-                    <span class="label">DISASTER RECOVERY</span>
-                    <h2>Region B</h2>
-                </div>
-
-                <span class="badge healthy" id="regionBStatus">
-                    HEALTHY
-                </span>
-            </div>
-
-            <div class="region-info">
-                <div>
-                    <span>Application</span>
-                    <strong>Flask API</strong>
-                </div>
-
-                <div>
-                    <span>Database</span>
-                    <strong>PostgreSQL</strong>
-                </div>
-
-                <div>
-                    <span>Traffic</span>
-                    <strong id="trafficB">STANDBY</strong>
-                </div>
-            </div>
-
-            <div class="health-bar">
-                <div id="healthB"></div>
-            </div>
+            <small>Detected during this session</small>
         </div>
 
     </section>
 
 
-    <section class="architecture">
+    <section class="section">
 
-        <h2>Disaster Recovery Flow</h2>
-
-        <div class="flow">
-
-            <div class="flow-node">
-                <span>01</span>
-                <strong>Client</strong>
-                <small>Incoming Traffic</small>
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">REGIONAL HEALTH</p>
+                <h3>Application Infrastructure</h3>
             </div>
 
-            <div class="arrow">→</div>
-
-            <div class="flow-node">
-                <span>02</span>
-                <strong>Health Controller</strong>
-                <small>Health Checks</small>
+            <div class="refresh">
+                AUTO REFRESH
+                <strong>5s</strong>
             </div>
+        </div>
 
-            <div class="arrow">→</div>
 
-            <div class="flow-node">
-                <span>03</span>
-                <strong>Region A</strong>
-                <small>Primary</small>
-            </div>
+        <div class="regions">
 
-            <div class="arrow">→</div>
 
-            <div class="flow-node">
-                <span>04</span>
-                <strong>Region B</strong>
-                <small>Automatic Failover</small>
-            </div>
+            <article class="region-card">
+
+                <div class="region-header">
+
+                    <div>
+                        <span class="region-label">PRIMARY</span>
+
+                        <h3>Region A</h3>
+
+                        <p>
+                            Primary application region
+                        </p>
+                    </div>
+
+                    <span id="regionAStatus"
+                          class="badge checking">
+                        CHECKING
+                    </span>
+
+                </div>
+
+
+                <div class="health-line">
+                    <div id="healthA"></div>
+                </div>
+
+
+                <div class="telemetry">
+
+                    <div>
+                        <span>Application</span>
+                        <strong>Flask API</strong>
+                    </div>
+
+                    <div>
+                        <span>API Status</span>
+                        <strong id="apiA">CHECKING</strong>
+                    </div>
+
+                    <div>
+                        <span>Probe Latency</span>
+                        <strong id="latencyA">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Availability</span>
+                        <strong id="availabilityA">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Traffic</span>
+                        <strong id="trafficA">CHECKING</strong>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="region-card">
+
+                <div class="region-header">
+
+                    <div>
+                        <span class="region-label secondary">
+                            SECONDARY
+                        </span>
+
+                        <h3>Region B</h3>
+
+                        <p>
+                            Disaster recovery region
+                        </p>
+                    </div>
+
+                    <span id="regionBStatus"
+                          class="badge checking">
+                        CHECKING
+                    </span>
+
+                </div>
+
+
+                <div class="health-line">
+                    <div id="healthB"></div>
+                </div>
+
+
+                <div class="telemetry">
+
+                    <div>
+                        <span>Application</span>
+                        <strong>Flask API</strong>
+                    </div>
+
+                    <div>
+                        <span>API Status</span>
+                        <strong id="apiB">CHECKING</strong>
+                    </div>
+
+                    <div>
+                        <span>Probe Latency</span>
+                        <strong id="latencyB">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Availability</span>
+                        <strong id="availabilityB">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Traffic</span>
+                        <strong id="trafficB">CHECKING</strong>
+                    </div>
+
+                </div>
+
+            </article>
 
         </div>
 
     </section>
 
 
-    <section class="monitoring">
+    <section class="lower-grid">
+
 
         <div class="panel">
-            <h2>Health Monitoring</h2>
 
-            <div class="metric">
-                <span>Region A API</span>
-                <strong id="apiA">ONLINE</strong>
+            <div class="panel-title">
+                <span>TRAFFIC MANAGEMENT</span>
+                <span class="live-dot"></span>
             </div>
 
-            <div class="metric">
-                <span>Region B API</span>
-                <strong id="apiB">ONLINE</strong>
+            <h3>Disaster Recovery Flow</h3>
+
+            <div class="flow">
+
+                <div class="flow-node">
+                    <b>01</b>
+                    <strong>Client</strong>
+                    <span>Incoming traffic</span>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-node">
+                    <b>02</b>
+                    <strong>Health Controller</strong>
+                    <span>Continuous checks</span>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-node">
+                    <b>03</b>
+                    <strong>Region A</strong>
+                    <span>Primary</span>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-node">
+                    <b>04</b>
+                    <strong>Region B</strong>
+                    <span>Automatic failover</span>
+                </div>
+
             </div>
 
-            <div class="metric">
-                <span>Database Replication</span>
-                <strong id="replication">SYNCED</strong>
-            </div>
-
-            <div class="metric">
-                <span>Gateway</span>
-                <strong id="gateway">ONLINE</strong>
-            </div>
         </div>
+
 
 
         <div class="panel">
 
-            <h2>Latest DR Event</h2>
+            <div class="panel-title">
+                <span>HEALTH MONITORING</span>
+                <span class="live-badge">LIVE</span>
+            </div>
 
-            <div class="event">
-                <div class="event-icon">✓</div>
+            <div class="monitor-list">
 
                 <div>
-                    <strong id="eventTitle">
-                        System Operating Normally
-                    </strong>
-
-                    <p id="eventDescription">
-                        Region A is currently serving production traffic.
-                    </p>
-
-                    <small id="eventTime">Waiting for event...</small>
+                    <span>Region A API</span>
+                    <strong id="monitorA">LIVE</strong>
                 </div>
+
+                <div>
+                    <span>Region B API</span>
+                    <strong id="monitorB">LIVE</strong>
+                </div>
+
+                <div>
+                    <span>Database Replication</span>
+                    <strong id="replication">CHECKING</strong>
+                </div>
+
+                <div>
+                    <span>Gateway</span>
+                    <strong id="gateway">CHECKING</strong>
+                </div>
+
+                <div>
+                    <span>Last Probe</span>
+                    <strong id="probeTime">--</strong>
+                </div>
+
             </div>
 
         </div>
 
+
     </section>
+
+
+    <section class="event-panel">
+
+        <div class="event-icon">✓</div>
+
+        <div>
+
+            <span class="eyebrow">LATEST DR EVENT</span>
+
+            <h3 id="eventTitle">
+                System Operating Normally
+            </h3>
+
+            <p id="eventDescription">
+                Region A is currently serving production traffic.
+            </p>
+
+            <small id="eventTime">
+                Waiting for event...
+            </small>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        Multi-Region Disaster Recovery Platform
+        <span>•</span>
+        Health checks every 5 seconds
+        <span>•</span>
+        Real-time HTTP telemetry
+    </footer>
 
 </main>
-
-<footer>
-    <p>Multi-Region Disaster Recovery Platform</p>
-    <p>Local Architecture → AWS Production Architecture</p>
-</footer>
 
 <script src="script.js"></script>
 

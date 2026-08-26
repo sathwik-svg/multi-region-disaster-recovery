@@ -7,7 +7,7 @@ services:
     environment:
       REGION: region-a
     ports:
-      - "8080:5000"
+      - "8082:5000"
     depends_on:
       - region-a-db
     networks:
